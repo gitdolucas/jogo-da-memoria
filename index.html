@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jogo da Memória — Casais de Animais</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="hud-modo"></div>
+    <div id="hud-timer"></div>
+    <button id="btn-sair" title="Voltar ao menu">✕</button>
+  </div>
+
+  <!-- SPLASH -->
+  <div id="splash" class="screen">
+    <picture>
+      <source media="(orientation: portrait)" srcset="/splash-mobile.png" />
+      <img id="splash-img" src="/splash.png" alt="" />
+    </picture>
+    <div class="splash-conteudo">
+      <h1 class="logo">Jogo da<br/>Memória</h1>
+      <p class="logo-sub">Casais de Animais</p>
+      <p class="toque">toque para começar</p>
+    </div>
+  </div>
+
+  <!-- MENU: MODOS -->
+  <div id="menu" class="screen hidden">
+    <div class="panel panel-menu">
+      <h2>Como você quer jogar?</h2>
+      <div class="modos">
+        <button class="modo-card" data-mode="zen">
+          <span class="modo-emoji">🧸</span>
+          <span class="modo-nome">Zen</span>
+          <span class="modo-desc">Sem pressa, com estrelas e curiosidades</span>
+        </button>
+        <button class="modo-card" data-mode="tempo">
+          <span class="modo-emoji">⏱️</span>
+          <span class="modo-nome">Contra-relógio</span>
+          <span class="modo-desc">Corra contra o tempo e entre no ranking</span>
+        </button>
+        <button class="modo-card" data-mode="extremo">
+          <span class="modo-emoji">🔥</span>
+          <span class="modo-nome">Extremo</span>
+          <span class="modo-desc">Erre 3 seguidas e as cartas dançam!</span>
+        </button>
+      </div>
+      <div class="menu-rodape">
+        <button id="btn-ranking" class="btn-mini">🏆 Ranking</button>
+        <button id="btn-som" class="btn-mini">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU: DIFICULDADE -->
+  <div id="dificuldade" class="screen hidden">
+    <div class="panel">
+      <h2 id="dif-titulo">Quantos casais?</h2>
+      <div class="buttons">
+        <button data-pairs="4">Fácil<span>4 casais</span></button>
+        <button data-pairs="6">Médio<span>6 casais</span></button>
+        <button data-pairs="9">Difícil<span>9 casais</span></button>
+      </div>
+      <button class="btn-voltar" data-voltar="menu">← voltar</button>
+    </div>
+  </div>
+
+  <!-- RANKING -->
+  <div id="ranking" class="screen hidden">
+    <div class="panel panel-ranking">
+      <h2>🏆 Ranking</h2>
+      <div id="ranking-tabs" class="tabs"></div>
+      <ol id="ranking-lista"></ol>
+      <button class="btn-voltar" data-voltar="menu">← voltar</button>
+    </div>
+  </div>
+
+  <!-- FIM DE JOGO -->
+  <div id="fim" class="screen hidden">
+    <div class="panel">
+      <h2 id="fim-titulo">🎉 Parabéns!</h2>
+      <div id="fim-estrelas" class="estrelas hidden"></div>
+      <p id="fim-info"></p>
+      <div class="buttons buttons-fim">
+        <button id="btn-denovo">Jogar de novo</button>
+        <button id="btn-menu" class="btn-secundario">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INICIAIS (recorde) -->
+  <div id="iniciais" class="screen hidden">
+    <div class="panel">
+      <h2>⭐ Novo recorde!</h2>
+      <p id="iniciais-info"></p>
+      <div id="iniciais-display">
+        <span>A</span><span>A</span><span>A</span>
+      </div>
+      <div id="teclado"></div>
+      <div class="buttons buttons-fim">
+        <button id="btn-apagar" class="btn-secundario">⌫ Apagar</button>
+        <button id="btn-salvar">Salvar ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden">
+    <div id="toast-title"></div>
+    <div id="toast-text"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
